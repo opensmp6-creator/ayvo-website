@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#08080a" />
+    <title>Ayvo · Verwaltung</title>
+    <link rel="icon" href="/images/logo-icon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="bar-brand" href="/" target="_blank" rel="noreferrer">
+        <img src="/images/logo-mark.png" alt="" width="26" height="24" />
+        <span>Ayvo<em>Verwaltung</em></span>
+      </a>
+
+      <div class="bar-status">
+        <span class="pill" id="dirty">Standard</span>
+        <span class="bar-note" id="status">speichert lokal in diesem Browser</span>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" class="btn" id="preview-reload">Vorschau</button>
+        <button type="button" class="btn btn--accent" id="export">content.json exportieren</button>
+        <button type="button" class="btn" id="import">Importieren</button>
+        <button type="button" class="btn btn--quiet" id="reset">Zurücksetzen</button>
+        <input type="file" id="file" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" id="nav" aria-label="Bereiche"></nav>
+      <main class="form" id="form"></main>
+      <aside class="preview" aria-label="Vorschau">
+        <div class="preview-head">
+          <span>Vorschau</span>
+          <a href="/?vorschau=1" target="_blank" rel="noreferrer">neuer Tab</a>
+        </div>
+        <iframe id="preview" title="Vorschau der Seite" src="/?vorschau=1"></iframe>
+      </aside>
+    </div>
+
+    <footer class="help">
+      <p class="help-note">
+        <strong>Kein Backend.</strong> Diese Verwaltung schreibt nichts auf einen Server: die Texte
+        liegen nur im Speicher deines Browsers, übertragen wird nichts. Erst der Export als
+        <code>content.json</code> ist eine Datei, die du selbst hochlädst.
+      </p>
+
+      <details>
+        <summary>So kommt eine Änderung auf die Seite</summary>
+        <ol>
+          <li>Texte bearbeiten – die Vorschau rechts zeigt den Stand aus deinem Browser.</li>
+          <li><strong>content.json exportieren</strong> und die Datei im Projekt unter <code>public/</code> ablegen (die alte ersetzen).</li>
+          <li>Im Projektordner <code>bun run build</code> ausführen.</li>
+          <li>Auf den Server hochladen und ausrollen:</li>
+        </ol>
+        <pre><code>scp -F /dev/null -i ~/.ssh/ayvo_deploy -r dist/* matt@93.252.122.66:~/ayvo-deploy/dist/
+sudo rsync -a /home/matt/ayvo-deploy/dist/ /var/www/ayvo/</code></pre>
+        <p class="help-small">
+          Nur die Texte geändert, sonst nichts? Dann reicht es, die exportierte Datei direkt
+          hochzuladen:
+        </p>
+        <pre><code>scp -F /dev/null -i ~/.ssh/ayvo_deploy content.json matt@93.252.122.66:~/ayvo-deploy/dist/
+sudo cp /home/matt/ayvo-deploy/dist/content.json /var/www/ayvo/</code></pre>
+      </details>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

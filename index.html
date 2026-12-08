@@ -1,0 +1,566 @@
+<!doctype html>
+<!-- Ayvo – von Hand gebaut, Stand Dezember 2026. -->
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ayvo zeigt Home Assistant auf einer Seite: Licht, Klima, Energie und Szenen. Läuft lokal, ohne Konto und ohne Cloud."
+    />
+    <meta name="theme-color" content="#08080a" />
+    <link rel="icon" href="/images/logo-icon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content="Ayvo — smarte Oberfläche für Home Assistant" />
+    <meta
+      property="og:description"
+      content="Licht, Klima, Energie und Szenen aus Home Assistant auf einer Seite. Läuft im eigenen Netz, ohne Konto und ohne Cloud."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/haus.jpg" />
+    <link rel="preload" as="image" href="/images/logo-mark.png" />
+    <title>Ayvo — smarte Oberfläche für Home Assistant</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-head" data-head>
+      <div class="shell head-inner">
+        <a class="brand" href="#top" aria-label="Ayvo – nach oben">
+          <img class="brand-mark" src="/images/logo-mark.png" alt="" width="32" height="29" />
+          <span class="brand-word">Ayvo</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Hauptnavigation">
+          <a href="#funktionen">Funktionen</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#integrationen">Integrationen</a>
+          <a href="#lokal">Lokal</a>
+        </nav>
+
+        <a class="head-cta" href="#dashboard">Demo ausprobieren</a>
+
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="sr-only">Menü öffnen</span>
+        </button>
+        <span class="head-progress" data-progress aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="hero-top">
+            <span class="tag tag--live"><i aria-hidden="true"></i><span data-edit="hero.tagLive">Home Assistant · Läuft im eigenen Netz</span></span>
+            <span class="tag tag--right" data-edit="hero.tagRight">Kein Konto, keine Cloud</span>
+          </div>
+
+          <div class="hero-main">
+            <div class="hero-left">
+              <div class="hero-mark" data-tilt>
+                <div class="hero-mark-inner">
+                  <img src="/images/logo-mark.png" alt="Logo von Ayvo" width="536" height="480" />
+                </div>
+              </div>
+
+              <p class="hero-kicker" data-edit="hero.kicker">Für Leute, die ihr Dashboard selbst gebaut haben</p>
+              <h1 class="hero-title" data-edit-html="hero.title">Mein Zuhause,<br /><em>auf einen Blick.</em></h1>
+              <p class="hero-lead" data-edit="hero.lead">
+                Ich habe Ayvo für unser Haus gebaut, weil mich das Standard-Dashboard jeden Abend
+                drei Klicks gekostet hat. Jetzt: eine Seite, vier Räume, Licht und Klima mit einem
+                Tipp. Läuft auf einem kleinen Rechner im Keller, erreichbar über WLAN oder VPN –
+                sonst nirgends.
+              </p>
+
+              <div class="hero-actions">
+                <a class="btn btn--solid" href="#dashboard">
+                  <span data-edit="hero.ctaPrimary">Panel ansehen</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+                <a class="btn btn--ghost" href="#setup" data-edit="hero.ctaSecondary">Wie es eingerichtet wird</a>
+              </div>
+            </div>
+
+            <div class="panel" data-panel>
+              <div class="panel-head">
+                <div>
+                  <span class="panel-title">Zuhause</span>
+                  <span class="panel-time" data-clock>Di · 18:42</span>
+                </div>
+                <span class="status"><i aria-hidden="true"></i><span data-status>Lokal verbunden</span></span>
+              </div>
+
+              <div class="scenes" role="group" aria-label="Szene wählen">
+                <button class="scene is-active" type="button" data-scene="abend" data-label="Abend">Abend</button>
+                <button class="scene" type="button" data-scene="morgen" data-label="Morgen">Morgen</button>
+                <button class="scene" type="button" data-scene="kino" data-label="Kino">Kino</button>
+                <button class="scene" type="button" data-scene="weg" data-label="Alles aus">Alles aus</button>
+              </div>
+
+              <div class="rooms">
+                <button class="room is-on" type="button" data-room="wohnzimmer" data-label="Wohnzimmer" data-note="Abend" aria-pressed="true" style="--v: 72%">
+                  <span class="room-top"><span class="room-name">Wohnzimmer</span><span class="room-temp">21,5°</span></span>
+                  <span class="meter"><i></i></span>
+                  <span class="room-meta">Licht 72 % · Abend</span>
+                </button>
+                <button class="room" type="button" data-room="kueche" data-label="Küche" data-note="Ruhe" aria-pressed="false" style="--v: 0%">
+                  <span class="room-top"><span class="room-name">Küche</span><span class="room-temp">19,8°</span></span>
+                  <span class="meter"><i></i></span>
+                  <span class="room-meta">Licht aus · Ruhe</span>
+                </button>
+                <button class="room" type="button" data-room="schlafzimmer" data-label="Schlafzimmer" data-note="41 % rF" aria-pressed="false" style="--v: 0%">
+                  <span class="room-top"><span class="room-name">Schlafzimmer</span><span class="room-temp">18,4°</span></span>
+                  <span class="meter"><i></i></span>
+                  <span class="room-meta">Licht aus · 41 % rF</span>
+                </button>
+                <button class="room is-on" type="button" data-room="flur" data-label="Flur" data-note="Bewegung" aria-pressed="true" style="--v: 34%">
+                  <span class="room-top"><span class="room-name">Flur</span><span class="room-temp">20,1°</span></span>
+                  <span class="meter"><i></i></span>
+                  <span class="room-meta">Licht 34 % · Bewegung</span>
+                </button>
+              </div>
+
+              <div class="panel-energy">
+                <div class="energy-head"><span>Energie heute</span><strong data-energy>4,2 kWh</strong></div>
+                <div class="spark" aria-hidden="true">
+                  <i style="--h: 34%"></i><i style="--h: 52%"></i><i style="--h: 44%"></i>
+                  <i style="--h: 68%"></i><i style="--h: 58%"></i><i style="--h: 76%"></i>
+                  <i style="--h: 62%"></i><i style="--h: 88%"></i><i style="--h: 70%"></i>
+                  <i style="--h: 54%"></i><i style="--h: 61%"></i><i style="--h: 46%"></i>
+                </div>
+              </div>
+
+              <div class="panel-foot">
+                <span data-edit="panel.footDevices">128 Geräte</span><span data-edit="panel.footRooms">9 Räume</span><span data-edit="panel.footCloud">im eigenen Netz</span>
+              </div>
+              <p class="panel-hint">Zum Ausprobieren — tippe einen Raum an</p>
+            </div>
+          </div>
+
+          <div class="hero-foot">
+            <dl class="hero-stats">
+              <div><dt>Geräte</dt><dd data-edit="stats.devices">128</dd></div>
+              <div><dt>Räume</dt><dd data-edit="stats.rooms">9</dd></div>
+              <div><dt>Latenz</dt><dd data-edit-html="stats.latency">&lt;80&nbsp;ms</dd></div>
+            </dl>
+            <a class="scroll-hint" href="#funktionen">
+              Scrollen
+              <span aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <figure class="band" data-parallax>
+        <img
+          src="/images/haus.jpg"
+          alt="Haus im Abendlicht: warmes Licht hinter Glas, dunkle Fassade"
+          width="1184"
+          height="880"
+        />
+        <figcaption>
+          <span>Haus im Abendlicht</span>
+          <span>Licht, Klima und Energie an einem Ort</span>
+        </figcaption>
+      </figure>
+
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon-track">
+          <div class="ribbon-group">
+            <span>Lokal</span><em>·</em><span>WebSocket</span><em>·</em><span>Matter</span><em>·</em>
+            <span>Thread</span><em>·</em><span>ESPHome</span><em>·</em><span>MQTT</span><em>·</em>
+            <span>Zigbee</span><em>·</em><span>Szenen</span><em>·</em><span>Energie</span><em>·</em>
+            <span>Kein Konto</span><em>·</em><span>Open Source</span><em>·</em>
+          </div>
+          <div class="ribbon-group">
+            <span>Lokal</span><em>·</em><span>WebSocket</span><em>·</em><span>Matter</span><em>·</em>
+            <span>Thread</span><em>·</em><span>ESPHome</span><em>·</em><span>MQTT</span><em>·</em>
+            <span>Zigbee</span><em>·</em><span>Szenen</span><em>·</em><span>Energie</span><em>·</em>
+            <span>Kein Konto</span><em>·</em><span>Open Source</span><em>·</em>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="funktionen">
+        <div class="shell">
+          <header class="sec-head" data-reveal>
+            <span class="label">01 — Funktionen</span>
+            <h2 data-edit="funktionen.title">Was drin ist</h2>
+            <p data-edit="funktionen.intro">
+              Sechs Dinge, mehr nicht. Alles andere habe ich weggelassen, weil es im Flur ohnehin
+              niemand benutzt.
+            </p>
+          </header>
+
+          <div class="feature-grid">
+            <article class="feature" data-reveal>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19" />
+                </svg>
+              </span>
+              <h3>Licht &amp; Szenen</h3>
+              <p>Jedes Licht, jede Szene an einem Ort. Ein Tipp — und der Flur weiß, was zu tun ist.</p>
+            </article>
+
+            <article class="feature" data-reveal style="--reveal-delay: 0.05s">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z" />
+                  <path d="M12 17v-4" />
+                </svg>
+              </span>
+              <h3>Klima &amp; Luft</h3>
+              <p>Temperatur, Feuchte und CO₂ pro Raum — als Zahl, die man einordnen kann.</p>
+            </article>
+
+            <article class="feature" data-reveal style="--reveal-delay: 0.1s">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M13 2 4.5 14H11l-1 8 8.5-12H12l1-8Z" />
+                </svg>
+              </span>
+              <h3>Energie im Blick</h3>
+              <p>Tagesverbrauch, Einspeisung und die größten Verbraucher — ohne Excel.</p>
+            </article>
+
+            <article class="feature" data-reveal>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <h3>Automatisierung</h3>
+              <p>Zeitpläne und Anwesenheit umschalten, ohne in YAML abzutauchen.</p>
+            </article>
+
+            <article class="feature" data-reveal style="--reveal-delay: 0.05s">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="12" cy="8" r="3.4" />
+                  <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" />
+                </svg>
+              </span>
+              <h3>Anwesenheit</h3>
+              <p>Wer ist da, wer kommt, wer schläft schon. Räume reagieren, wenn jemand eintritt.</p>
+            </article>
+
+            <article class="feature" data-reveal style="--reveal-delay: 0.1s">
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M12 3 5 6v5.5c0 4.2 2.9 7.6 7 9.5 4.1-1.9 7-5.3 7-9.5V6l-7-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Sicherheit</h3>
+              <p>Fenster, Türen, Rauchmelder. Unaufdringlich — bis es wirklich zählt.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="shell">
+          <header class="sec-head" data-reveal>
+            <span class="label">02 — Dashboard</span>
+            <h2 data-edit="dashboard.title">So sieht es aus</h2>
+            <p data-edit="dashboard.intro">
+              Große Kacheln, wenig Text, alles mit dem Daumen erreichbar. Auf dem Tablet an der Wand
+              genauso wie auf dem Telefon im Bus.
+            </p>
+          </header>
+
+          <div class="hub">
+            <div class="hub-copy" data-reveal>
+              <ul class="room-list">
+                <li class="room-row"><span>Wohnzimmer</span><span>21,5 °C · 3 Lichter · Szene „Abend“</span></li>
+                <li class="room-row"><span>Küche</span><span>19,8 °C · Dunstabzug · 2 Fenster</span></li>
+                <li class="room-row"><span>Schlafzimmer</span><span>18,4 °C · 41 % rF · Rollladen 100 %</span></li>
+                <li class="room-row"><span>Flur</span><span>20,1 °C · Bewegung erkannt · Licht 34 %</span></li>
+                <li class="room-row"><span>Balkon</span><span>9,2 °C · Feuchte 64 % · Regen</span></li>
+              </ul>
+              <p class="hub-note">
+                Jede Zeile ist eine echte Entität aus Home Assistant — nichts doppelt gepflegt, nichts
+                nachgebaut.
+              </p>
+            </div>
+
+            <div class="hub-media" data-reveal style="--reveal-delay: 0.1s">
+              <img
+                src="/images/halle.jpg"
+                alt="Dunkler Raum mit Fensterlicht und einer Bank aus Metall"
+                width="1184"
+                height="880"
+                loading="lazy"
+              />
+              <div class="hub-badge">
+                <span>Wohnzimmer</span>
+                <span>21,5 °C · Licht 72 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="integrationen">
+        <div class="shell">
+          <header class="sec-head" data-reveal>
+            <span class="label">03 — Integrationen</span>
+            <h2 data-edit="integrationen.title">Was bei mir läuft</h2>
+            <p data-edit="integrationen.intro">
+              Ayvo ist keine neue Zentrale, sondern ein Fenster in die, die schon da ist. Deine
+              Geräte, deine Automationen, deine Daten – nur endlich auf einer Seite.
+            </p>
+          </header>
+
+          <ul class="service-list">
+            <li class="service" data-reveal>
+              <span class="service-no">01</span>
+              <h3>Home Assistant</h3>
+              <p>
+                Verbunden über die offizielle API: Entitäten, Szenen, Skripte und Automationen
+                erscheinen so, wie du sie angelegt hast.
+              </p>
+              <span class="service-tags">Native · WebSocket · lokal</span>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service-no">02</span>
+              <h3>Matter &amp; Thread</h3>
+              <p>
+                Neue Geräte aus dem offenen Standard erscheinen automatisch in der Raumübersicht —
+                ohne Extra-Einrichtung.
+              </p>
+              <span class="service-tags">Matter · Thread · IPv6</span>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service-no">03</span>
+              <h3>Zigbee2MQTT &amp; MQTT</h3>
+              <p>
+                Sensoren und Aktoren ohne Umweg: Ayvo hört dort zu, wo deine Topics liegen, und
+                gruppiert sie nach Raum.
+              </p>
+              <span class="service-tags">MQTT · Zigbee · Broker</span>
+            </li>
+            <li class="service" data-reveal>
+              <span class="service-no">04</span>
+              <h3>ESPHome &amp; Shelly</h3>
+              <p>
+                Eigene Hardware, eigene Firmware — dein Panel kennt sie trotzdem, inklusive
+                Messwerten und Schaltern.
+              </p>
+              <span class="service-tags">ESPHome · Shelly · Tasmota</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <figure class="band band--tight" data-parallax>
+        <img
+          src="/images/treppe.jpg"
+          alt="Betontreppe in weichem Morgenlicht"
+          width="1184"
+          height="880"
+          loading="lazy"
+        />
+        <figcaption>
+          <span>Morgenlicht im Treppenhaus</span>
+          <span>Räume reagieren, bevor jemand schaltet</span>
+        </figcaption>
+      </figure>
+
+      <section class="section" id="lokal">
+        <div class="shell studio-grid">
+          <div class="studio-side" data-reveal>
+            <span class="label">04 — Lokal</span>
+            <h2 data-edit-html="lokal.title">Alles bleibt<br /><em>im Haus.</em></h2>
+          </div>
+
+          <div class="studio-body" data-reveal style="--reveal-delay: 0.1s">
+            <p class="lead" data-edit="lokal.lead">
+              Keine Cloud, kein Abo, kein Konto. Ayvo läuft im Browser gegen deinen eigenen
+              Home-Assistant-Server – im WLAN, über VPN, oder gar nicht.
+            </p>
+            <p class="studio-text" data-edit="lokal.text">
+              Was eingerichtet ist, funktioniert auch, wenn das Internet ausfällt. Das Panel merkt
+              sich nur, was es zum Zeichnen braucht, und schickt nichts nach außen. Wer will, kann
+              das im Netzwerk-Tab des Browsers nachsehen.
+            </p>
+
+            <ul class="principles">
+              <li>
+                <span>01</span>
+                <h3>Lokal zuerst</h3>
+                <p>Direktverbindung zum eigenen Server. Kein Umweg über fremde Rechenzentren.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <h3>Schnell</h3>
+                <p>Unter 80 Millisekunden vom Tipp bis zum Licht — gefühlt sofort.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <h3>Offen</h3>
+                <p>Läuft auf Home Assistant, liest offene Standards, bleibt erweiterbar.</p>
+              </li>
+              <li>
+                <span>04</span>
+                <h3>Leise</h3>
+                <p>Keine Push-Werbung, keine Badges. Ein Zuhause muss nicht blinken.</p>
+              </li>
+            </ul>
+
+            <dl class="facts">
+              <div><dt>Basis</dt><dd>Home Assistant</dd></div>
+              <div><dt>Betrieb</dt><dd>komplett lokal</dd></div>
+              <div><dt>Konten</dt><dd>keine</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="setup">
+        <div class="shell">
+          <header class="sec-head" data-reveal>
+            <span class="label">05 — Einrichtung</span>
+            <h2 data-edit="setup.title">Inbetriebnahme</h2>
+            <p data-edit="setup.intro">Vier Schritte, ein Abend. Wer Home Assistant schon laufen hat, ist in zwanzig Minuten fertig.</p>
+          </header>
+
+          <div class="setup-grid">
+          <ol class="step-list">
+            <li class="step" data-reveal>
+              <span class="step-no">01</span>
+              <h3>Verbinden</h3>
+              <p>Adresse und Token eintragen. Ayvo liest deine Entitäten — kopiert wird nichts.</p>
+            </li>
+            <li class="step" data-reveal style="--reveal-delay: 0.06s">
+              <span class="step-no">02</span>
+              <h3>Räume ordnen</h3>
+              <p>Geräte den Räumen zuweisen, die du auch wirklich so nennst.</p>
+            </li>
+            <li class="step" data-reveal style="--reveal-delay: 0.12s">
+              <span class="step-no">03</span>
+              <h3>Panel aufstellen</h3>
+              <p>Tablet an die Wand, Browser auf, fertig. Kein Konto, kein Cloud-Login.</p>
+            </li>
+            <li class="step" data-reveal style="--reveal-delay: 0.18s">
+              <span class="step-no">04</span>
+              <h3>Feinjustieren</h3>
+              <p>Szenen und Kacheln sortieren, bis der Flur genau das zeigt, was er zeigen soll.</p>
+            </li>
+          </ol>
+
+          <aside class="terminal" data-reveal style="--reveal-delay: 0.1s" aria-label="Beispiel einer Verbindung zu Home Assistant">
+            <div class="terminal-bar">
+              <i></i><i></i><i></i>
+              <span>verbinden</span>
+            </div>
+            <pre><code><span class="t-com"># dein eigener Server, im eigenen Netz</span>
+<span class="t-key">URL</span>     http://homeassistant.local:8123
+<span class="t-key">TOKEN</span>   ••••••••••••••••••••••••
+
+<span class="t-ok">✓</span> 128 Entitäten gefunden
+<span class="t-ok">✓</span> 9 Räume zugeordnet
+<span class="t-ok">✓</span> Verbindung bleibt lokal
+<span class="t-cursor">▌</span></code></pre>
+          </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="stance">
+        <img class="stance-mark" src="/images/logo-mark.png" alt="" aria-hidden="true" loading="lazy" />
+        <div class="shell" data-reveal>
+          <p class="stance-text" data-edit-html="stance.quote">
+            „Ein Licht anzumachen sollte nicht länger dauern als das Licht anzumachen.“
+          </p>
+          <p class="stance-src" data-edit="stance.source">Der Grund, warum es Ayvo gibt</p>
+        </div>
+      </section>
+
+      <section class="section contact" id="kontakt">
+        <div class="shell">
+          <header class="sec-head" data-reveal>
+            <span class="label">06 — Kontakt</span>
+            <h2 data-edit-html="kontakt.title">Fragen, Ideen,<br /><em>eigene Wünsche?</em></h2>
+          </header>
+
+          <div class="contact-body" data-reveal>
+            <a class="contact-mail" href="mailto:hallo@ayvo.de?subject=Ayvo%20-%20Frage">
+              <span data-edit="contact.email" data-edit-mail>hallo@ayvo.de</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+
+            <dl class="contact-grid">
+              <div>
+                <dt>Basis</dt>
+                <dd data-edit="contact.basis">Home Assistant</dd>
+              </div>
+              <div>
+                <dt>Betrieb</dt>
+                <dd data-edit="contact.betrieb">komplett lokal</dd>
+              </div>
+              <div>
+                <dt>Antwort</dt>
+                <dd data-edit="contact.antwort">meist in 2 Werktagen</dd>
+              </div>
+            </dl>
+
+            <p class="contact-note" data-edit="contact.note">Am schnellsten per Mail — mit Raum, Gerät und was es tun soll.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="shell">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <img src="/images/logo-mark.png" alt="" width="40" height="36" />
+            <p data-edit-html="footer.brand">Ayvo ist ein Projekt von einer Person.<br />Gebaut mit HTML, CSS und etwas JavaScript.</p>
+          </div>
+
+          <nav class="foot-nav" aria-label="Fußzeile">
+            <span>Seiten</span>
+            <a href="#funktionen">Funktionen</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#integrationen">Integrationen</a>
+            <a href="#lokal">Lokal</a>
+          </nav>
+
+          <div class="foot-nav">
+            <span>Direkt</span>
+            <a href="mailto:hallo@ayvo.de">E-Mail schreiben</a>
+            <a href="#setup">Einrichtung</a>
+            <a href="#top">Nach oben</a>
+          </div>
+        </div>
+
+        <div class="foot-mark" aria-hidden="true">Ayvo</div>
+
+        <div class="foot-bottom">
+          <span>© <span data-year>2026</span> Ayvo — <span data-edit="footer.city">Berlin</span></span>
+          <span data-edit="footer.legal">Impressum &amp; Datenschutz auf Anfrage</span>
+          <span data-edit="footer.note">Von Hand gebaut · ohne Baukasten · Stand Dezember 2026</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
