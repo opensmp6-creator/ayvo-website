@@ -3,7 +3,7 @@
   "hero.tagRight": "Kein Konto, keine Cloud",
   "hero.kicker": "Für Leute, die ihr Dashboard selbst gebaut haben",
   "hero.title": "Mein Zuhause,<br /><em>auf einen Blick.</em>",
-  "hero.lead": "Ich habe Ayvo für unser Haus gebaut, weil mich das Standard-Dashboard jeden Abend drei Klicks gekostet hat. Jetzt: eine Seite, vier Räume, Licht und Klima mit einem Tipp. Läuft auf einem kleinen Rechner im Keller, erreichbar über WLAN oder VPN – sonst nirgends.",
+  "hero.lead": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   "hero.ctaPrimary": "Panel ansehen",
   "hero.ctaSecondary": "Wie es eingerichtet wird",
 
@@ -15,33 +15,33 @@
   "panel.footCloud": "im eigenen Netz",
 
   "funktionen.title": "Was drin ist",
-  "funktionen.intro": "Sechs Dinge, mehr nicht. Alles andere habe ich weggelassen, weil es im Flur ohnehin niemand benutzt.",
+  "funktionen.intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
 
   "dashboard.title": "So sieht es aus",
-  "dashboard.intro": "Große Kacheln, wenig Text, alles mit dem Daumen erreichbar. Auf dem Tablet an der Wand genauso wie auf dem Telefon im Bus.",
+  "dashboard.intro": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
 
   "integrationen.title": "Was bei mir läuft",
-  "integrationen.intro": "Ayvo ist keine neue Zentrale, sondern ein Fenster in die, die schon da ist. Deine Geräte, deine Automationen, deine Daten – nur endlich auf einer Seite.",
+  "integrationen.intro": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.",
 
   "lokal.title": "Alles bleibt<br /><em>im Haus.</em>",
-  "lokal.lead": "Keine Cloud, kein Abo, kein Konto. Ayvo läuft im Browser gegen deinen eigenen Home-Assistant-Server – im WLAN, über VPN, oder gar nicht.",
-  "lokal.text": "Was eingerichtet ist, funktioniert auch, wenn das Internet ausfällt. Das Panel merkt sich nur, was es zum Zeichnen braucht, und schickt nichts nach außen. Wer will, kann das im Netzwerk-Tab des Browsers nachsehen.",
+  "lokal.lead": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "lokal.text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
 
   "setup.title": "Inbetriebnahme",
-  "setup.intro": "Vier Schritte, ein Abend. Wer Home Assistant schon laufen hat, ist in zwanzig Minuten fertig.",
+  "setup.intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
 
-  "stance.quote": "„Ein Licht anzumachen sollte nicht länger dauern als das Licht anzumachen.“",
-  "stance.source": "Der Grund, warum es Ayvo gibt",
+  "stance.quote": "„Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.“",
+  "stance.source": "Ut enim ad minim veniam, quis nostrud exercitation",
 
   "kontakt.title": "Fragen, Ideen,<br /><em>eigene Wünsche?</em>",
   "contact.email": "hallo@ayvo.de",
   "contact.basis": "Home Assistant",
   "contact.betrieb": "komplett lokal",
   "contact.antwort": "meist in 2 Werktagen",
-  "contact.note": "Am schnellsten per Mail – mit Raum, Gerät und was es tun soll.",
+  "contact.note": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
 
-  "footer.brand": "Ayvo ist ein Projekt von einer Person.<br />Gebaut mit HTML, CSS und etwas JavaScript.",
-  "footer.note": "Von Hand gebaut · ohne Baukasten · Stand Dezember 2026",
+  "footer.brand": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.<br />Sed do eiusmod tempor incididunt ut labore.",
+  "footer.note": "Lorem ipsum · dolor sit amet · consectetur adipiscing elit",
   "footer.city": "Berlin",
-  "footer.legal": "Impressum & Datenschutz auf Anfrage"
+  "footer.legal": "Excepteur sint occaecat cupidatat non proident"
 }
